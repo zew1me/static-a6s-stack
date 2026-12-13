@@ -543,6 +543,11 @@
       "tag_type": "Other"
     },
     {
+      "name": "React",
+      "value": "react",
+      "tag_type": "Other"
+    },
+    {
       "name": "Security/SAST",
       "value": "security",
       "tag_type": "Other"

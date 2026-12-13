@@ -8,17 +8,89 @@ This is my fork of [Static Analysis Tools](https://github.com/analysis-tools-dev
 
 These are fork-specific picks, not upstream recommendations. All tools also appear in the full catalog below.
 
+### Repository workflow
+
+- **Run project commands with the existing package manager** when it already handles the runtime or scripts (for example, uv, npm, pnpm, or Bun). Use [Mix](https://mix.hexdocs.pm/Mix.html) for Elixir dependencies and project tasks. For shared tasks that don’t fit there, prefer [Task](https://taskfile.dev/) (`Taskfile.yml`) or [Just](https://just.systems/) (`Justfile`). Keep an existing `Makefile` if it works; don’t introduce one for a new setup.
+- **Use deeper source analysis only for a concrete need.** Consider Semgrep or CodeQL when you need source or data-flow checks that your language tools and ast-grep rules don’t cover. Neither is a default check.
+
 ### Recommended
 
+- [actionlint](https://rhysd.github.io/actionlint) `ci` `lint` — Run when the repository uses GitHub Actions to check workflow syntax and configuration.
+- [ast-grep](https://ast-grep.github.io/) `patterns` — Recommended for custom structural rules and codemods in supported languages, even in single-language repos. Start with a concrete rule your standard linter does not cover.
+- [biome](https://biomejs.dev) `lint` `format` — Use for TypeScript linting and formatting, with tsc for project type checking. Keep any framework-specific checks Biome does not cover.
+- [cargo-machete](https://github.com/bnjbvr/cargo-machete) `unused-dependencies` — Check workspaces for unused dependencies. Review findings before removing dependencies, especially when code generation or conditional builds are involved.
+- [cargo-semver-checks](https://crates.io/crates/cargo-semver-checks) `api-compatibility` — Run before releasing a public crate to catch breaking API changes against the previous release.
+- [Gitleaks](https://github.com/zricethezav/gitleaks) `secret-scanning` — Default scanner for accidentally committed credentials. Avoid running another secret scanner without a coverage gap to address.
+- [gofmt -s](https://golang.org/cmd/gofmt) `format` — The built-in gofmt formatter is an accepted alternative to gofumpt. The -s flag also applies simplifications. Pick one formatter as the final authority.
+- [gofumpt](https://github.com/mvdan/gofumpt) `format` — Preferred Go formatter. Pin the version when enforcing its stricter style in CI; skip a separate gofmt pass. If needed, organize imports separately with your editor’s gopls action.
+- [GolangCI-Lint](https://golangci-lint.run) `lint` `lint-runner` — Preferred when enforcing multiple Go linters. Pin the version and choose checks deliberately. If govet and staticcheck are enabled and cover the same packages, skip standalone runs; for a lean setup, go vet and optional standalone Staticcheck are enough.
+- [Harmonize](https://github.com/perrystreetsoftware/Harmonize#installation) `architecture` — Add architecture rules to a Swift test target to enforce project-specific boundaries and structural conventions.
+- [jscpd](https://jscpd.dev) `duplication` — Run as a standing CI check to catch copy-paste duplication. Scan maintained source, exclude generated and vendored files, and set a baseline so existing duplication does not block adoption.
+- [Knip](https://knip.dev/) `dead-code` `unused-dependencies` — Check for unused files, exports, and dependencies. Configure framework entry points and review findings before deleting code.
+- [Lefthook](https://lefthook.dev/) `git-hooks` — Accepted alternative to prek, especially when the repository already uses it. Use one hook manager.
+- [OSV-Scanner](https://osv.dev/) `dependency-advisories` — Default for known dependency advisories across supported ecosystems. Keep ecosystem-specific checks where they add reachability analysis or other coverage.
+- [Packwerk](https://github.com/Shopify/packwerk#installation) `architecture` — Use to enforce package dependency boundaries in Rails apps. Verify that alternatives report equivalent findings on your project before replacing it.
+- [prek](https://prek.j178.dev/) `git-hooks` — Preferred Git hook runner for new setups. Keep CI authoritative for required checks.
+- [React Doctor](https://react.doctor/docs) :copyright: `framework` `lint` — Use on React projects alongside tsc and Biome. Review individual findings before applying fixes rather than chasing the aggregate score.
+- [RuboCop](https://docs.rubocop.org/rubocop) `lint` — Default Ruby linter for style and correctness. Add project-specific extensions only where needed.
 - [ruff](https://docs.astral.sh/ruff/) `lint` `format` `import-sorting` — Default linter and formatter. Enable the `I` lint rules for import sorting; `ruff format` alone doesn’t sort imports.
+- [shellcheck](https://www.shellcheck.net) `lint` — Run on maintained shell scripts when the repository has them.
 - [vulture](https://github.com/jendrikseipp/vulture) `dead-code` — Find unused definitions beyond unused imports and local variables. Review findings before deleting code reached dynamically.
+- [yamllint](https://yamllint.readthedocs.io) `lint` — Use for YAML style and syntax where the repo has maintained YAML that is not already covered. Keep file-specific validators for schema and semantics.
+- [zizmor](https://zizmor.sh) `ci` `security` — Run on GitHub Actions workflows for security checks that complement actionlint’s correctness checks.
 
-### Type checking: choose one per project
+### Type checking: choose one per language
 
 Pick the checker that fits your project’s typing rules, framework support, and editor workflow. You don’t need to run all of them.
 
+#### Python
+
 - [pyrefly](https://pyrefly.org/) `typecheck` — A Rust-based checker and language server. Try it against your project’s typing and editor needs.
 - [ty](https://docs.astral.sh/ty/) `typecheck` — A fast Rust-based checker. Try it on the project and check that its diagnostics and editor integration fit.
+
+#### Ruby
+
+- [Sorbet](https://sorbet.org) `typecheck` — Recommended Ruby type checker. Adopt incrementally in existing projects.
+
+#### TypeScript
+
+- [TypeScript (tsc)](https://www.typescriptlang.org/) `typecheck` — Use `tsc --noEmit` for project type checking alongside Biome. Keep Jest or Vitest if the project already uses it; run type checking separately from tests.
+
+
+### Framework and library add-ons
+
+Use these only when the project uses the matching framework or library. Biome remains the default TypeScript linter and formatter. Add ESLint for plugin rules you need and scope it to the relevant files; don’t duplicate checks Biome already runs. Where a framework ships a checker that understands its templates or components, use it for that framework’s code rather than assuming plain `tsc` covers it.
+
+#### Frameworks
+
+| Framework | Tool | When it helps |
+|---|---|---|
+| React | [`eslint-plugin-react-hooks`](https://react.dev/reference/eslint-plugin-react-hooks) | Check the Rules of Hooks, effect dependencies, and React Compiler compatibility. |
+| Next.js | [`@next/eslint-plugin-next`](https://nextjs.org/docs/app/api-reference/config/eslint) | Catch Next.js-specific misuse and performance pitfalls. The `eslint-config-next` presets can enable these rules. |
+| Vue | [`eslint-plugin-vue`](https://eslint.vuejs.org/) | Check Vue component semantics and templates. |
+| Vue | [`vue-tsc`](https://github.com/vuejs/language-tools/tree/master/packages/tsc) | Type-check Vue single-file components, including templates. |
+| Angular | [`angular-eslint`](https://github.com/angular-eslint/angular-eslint) | Lint Angular components and templates. |
+| Svelte | [`svelte-check`](https://github.com/sveltejs/language-tools/tree/master/packages/svelte-check) | Check Svelte component types, compiler diagnostics, and accessibility warnings. |
+| NestJS | [`@darraghor/eslint-plugin-nestjs-typed`](https://github.com/darraghoriordan/eslint-plugin-nestjs-typed) | Check dependency injection and NestJS API conventions. |
+| Django | [`pylint-django`](https://github.com/pylint-dev/pylint-django) | Add Django-aware inference and checks when the project needs Pylint for framework analysis. |
+| Django | [djLint](https://djlint.com/) | Lint and format Django templates separately from Python source. |
+| Rails | [Brakeman](https://brakemanscanner.org/) | Run Rails-aware static security checks. |
+| Rails | [`rubocop-rails`](https://github.com/rubocop/rubocop-rails) | Check Rails conventions and anti-patterns in RuboCop. |
+| Laravel | [Larastan](https://github.com/larastan/larastan) | Add Laravel-aware analysis to PHPStan. |
+| Symfony | [`phpstan-symfony`](https://github.com/phpstan/phpstan-symfony) | Add Symfony-aware types and framework checks to PHPStan. |
+
+#### Libraries and test tooling
+
+| Library or tool | Analyzer | When it helps |
+|---|---|---|
+| TanStack Query | [`@tanstack/eslint-plugin-query`](https://tanstack.com/query/latest/docs/eslint/eslint-plugin-query) | Check query dependencies and stable query client usage. |
+| NgRx | [`@ngrx/eslint-plugin`](https://ngrx.io/guide/eslint-plugin) | Check NgRx state, effects, and reactive conventions. |
+| RxJS | [`eslint-plugin-rxjs`](https://github.com/cartant/eslint-plugin-rxjs) | Check observable and subscription patterns on compatible setups. The published package targets ESLint 8; don’t downgrade a newer project just to adopt it. |
+| Playwright | [`eslint-plugin-playwright`](https://github.com/mskelton/eslint-plugin-playwright) | Check Playwright tests for issues such as missing awaits and brittle waits. |
+| Testing Library | [`eslint-plugin-testing-library`](https://github.com/testing-library/eslint-plugin-testing-library) | Check test queries, async usage, and user-focused testing conventions. |
+| Jest | [`eslint-plugin-jest`](https://github.com/jest-community/eslint-plugin-jest) | Check Jest tests and assertions when the project already uses Jest. |
+| pytest | [Ruff `PT` rules](https://docs.astral.sh/ruff/rules/#flake8-pytest-style-pt) | Enable pytest-specific rules in Ruff; no extra linter is needed. |
+| Tailwind CSS | [`eslint-plugin-tailwindcss`](https://github.com/francoismassart/eslint-plugin-tailwindcss) | Check utility class conventions. Pick a plugin version compatible with the project’s Tailwind and ESLint versions. |
 
 ### Not recommended for new projects
 
@@ -29,15 +101,31 @@ These aren’t defaults for this stack. They may still be maintained or useful i
 - [flake8](https://github.com/PyCQA/flake8) `lint` — Use Ruff for linting. Check for required Flake8 plugins that Ruff does not cover before migrating.
 - [isort](https://pycqa.github.io/isort/) `import-sorting` — Prefer Ruff’s import sorting for new projects. Keep isort where you rely on settings or sorting behavior Ruff doesn’t match.
 - [mypy](http://www.mypy-lang.org) `typecheck` — Choose ty or Pyrefly for new projects. Keep mypy where plugins or established CI require it.
+- [pre-commit](https://pre-commit.com) `git-hooks` — Keep it where already configured if migration is not worth it. Prefer prek for a new hook setup.
 - [pycodestyle](https://pycodestyle.pycqa.org/en/latest) `lint` — Formerly called pep8. Use Ruff’s pycodestyle rules for style checks in this stack; enable the rules you need.
 
 ### Modern tools to evaluate
 
 Promising options for specific needs, not part of the recommended stack.
 
+- [AST Metrics](https://ast-metrics.dev) `complexity` — Try its maintainability reports before considering any CI threshold.
+- [cargo-deny](https://embarkstudios.github.io/cargo-deny) `dependency-advisories` `dependency-policy` — Evaluate for Rust workspaces that need license, source, or banned-crate policies alongside RustSec advisories. Avoid duplicate advisory checks unless they add coverage.
+- [codespell](https://github.com/codespell-project/codespell) `spelling` — Try on source comments and documentation to see whether the findings are useful.
+- [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) `architecture` — Evaluate when a JS or TypeScript project needs explicit import boundaries or circular-dependency checks. It complements Knip rather than replacing it.
+- [dialyxir](https://github.com/jeremyjh/dialyxir) `static-analysis` — Evaluate Dialyzer in Elixir projects through `mix dialyzer`. It reports definite discrepancies; it is not a conventional static type checker.
+- [go-arch-lint](https://github.com/fe3dback/go-arch-lint) `architecture` — Evaluate when a Go codebase needs enforceable import boundaries between packages or layers.
 - [Griffe](https://mkdocstrings.github.io/griffe/) `api-compatibility` — Evaluate if you publish a Python library and want to catch breaking changes to its public API.
 - [jedi](https://jedi.readthedocs.io/en/latest) `editor` `autocomplete` — Consider for Python completion and go-to-definition in editors that support Jedi. It complements rather than replaces ty or Pyrefly.
+- [lizard](https://github.com/terryyin/lizard) `complexity` — Start with report-only complexity metrics. Add limits only if the results help reviewers.
+- [Mega-Linter](https://megalinter.io/) `lint-runner` — Consider if a polyglot repo needs a bundled runner. Compare it with a smaller explicit set of checks.
 - [pip-audit](https://github.com/pypa/pip-audit) `security` — Evaluate for known vulnerabilities in installed or declared dependencies. It complements rather than replaces source linting.
+- [Reviewdog](https://github.com/haya14busa/reviewdog) `ci` `reporting` — Consider if CI findings are hard to discover in pull requests.
+- [Sheriff](https://sheriff-arch.github.io/sheriff/) `architecture` — Try on a TypeScript project that needs tag-based module boundaries. Compare with dependency-cruiser and avoid enforcing the same import rules twice.
+- [Super-Linter](https://github.com/github/super-linter) `lint-runner` — Consider if a GitHub Actions repo needs a bundled runner rather than maintaining separate lint steps.
+- [swift-format](https://github.com/swiftlang/swift-format#installation) `format` — Evaluate for standard Swift formatting. It is a different tool from SwiftFormat; choose one, not both.
+- [SwiftFormat](https://github.com/nicklockwood/SwiftFormat) `format` — Evaluate for a project that needs its formatting rules or already uses it. Choose one formatter rather than running it alongside swift-format.
+- [SwiftLint](https://realm.github.io/SwiftLint) `lint` — Evaluate for Swift correctness and conventions. Disable rules that conflict with the formatter; keep project-specific architecture rules in Harmonize.
+- [SwiftPM API compatibility check](https://github.com/swiftlang/swift-package-manager/blob/main/Sources/PackageManagerDocs/Documentation.docc/Package/PackageDiagnoseAPIBreakingChange.md) `api-compatibility` — Try `swift package diagnose-api-breaking-changes` against the previous release of a published Swift library. Skip for apps with no public Swift API to protect.
 - [Zuban](https://docs.zubanls.com/) `typecheck` — Not yet tried in this stack. Worth evaluating if you want to migrate a project that uses mypy configuration or flags.
 
 ## Full catalog
@@ -87,19 +175,19 @@ Also check out the sister project, [awesome-dynamic-analysis](https://github.com
 |---|---|---|
 | [.env](#dotenv) | [Embedded Ruby (a.k.a. ERB, eRuby)](#erb) | [Puppet](#puppet) |
 | [AI-generated code](#ai-generated-code) | [Gherkin](#gherkin) | [Rails](#rails) |
-| [Agent Skills](#skill) | [HTML](#html) | [Security/SAST](#security) |
-| [Ansible](#ansible) | [JSON](#json) | [Smart Contracts](#smart-contracts) |
-| [Archive](#archive) | [Kubernetes](#kubernetes) | [Support](#support) |
-| [Azure Resource Manager](#arm) | [LaTeX](#latex) | [Template-Languages](#template) |
-| [Binaries](#binary) | [Laravel](#laravel) | [Terraform](#terraform) |
-| [Build tools](#buildtool) | [Makefiles](#make) | [Translation](#translation) |
-| [CSS/SASS/SCSS](#css) | [Markdown](#markdown) | [Uses LLM/model](#uses-llm) |
-| [Config Files](#configfile) | [Metalinter](#meta) | [Vue.js](#vue) |
-| [Configuration Management](#configmanagement) | [Mobile](#mobile) | [Writing](#writing) |
-| [Containers](#container) | [Nix](#nix) | [XML](#xml) |
-| [Continuous Integration](#ci) | [Node.js](#nodejs) | [YAML](#yaml) |
-| [Deno](#deno) | [Packages](#package) | [git](#git) |
-| [Dockerfile](#dockerfile) | [Prometheus](#prometheus) |
+| [Agent Skills](#skill) | [HTML](#html) | [React](#react) |
+| [Ansible](#ansible) | [JSON](#json) | [Security/SAST](#security) |
+| [Archive](#archive) | [Kubernetes](#kubernetes) | [Smart Contracts](#smart-contracts) |
+| [Azure Resource Manager](#arm) | [LaTeX](#latex) | [Support](#support) |
+| [Binaries](#binary) | [Laravel](#laravel) | [Template-Languages](#template) |
+| [Build tools](#buildtool) | [Makefiles](#make) | [Terraform](#terraform) |
+| [CSS/SASS/SCSS](#css) | [Markdown](#markdown) | [Translation](#translation) |
+| [Config Files](#configfile) | [Metalinter](#meta) | [Uses LLM/model](#uses-llm) |
+| [Configuration Management](#configmanagement) | [Mobile](#mobile) | [Vue.js](#vue) |
+| [Containers](#container) | [Nix](#nix) | [Writing](#writing) |
+| [Continuous Integration](#ci) | [Node.js](#nodejs) | [XML](#xml) |
+| [Deno](#deno) | [Packages](#package) | [YAML](#yaml) |
+| [Dockerfile](#dockerfile) | [Prometheus](#prometheus) | [git](#git) |
 | [Embedded](#embedded) | [Protocol Buffers](#protobuf) |
 
 </details>
@@ -581,6 +669,8 @@ Fprettify is a tool that provides consistent whitespace, indentation, and delimi
 - [go tool vet --shadow](https://golang.org/cmd/vet#hdr-Shadowed_variables) — Reports variables that may have been unintentionally shadowed.
 
 - [go vet](https://golang.org/cmd/vet) — Examines Go source code and reports suspicious.
+
+- [go-arch-lint](https://github.com/fe3dback/go-arch-lint) — Checks Go package dependencies against declarative architecture rules.
 
 - [go-critic](https://github.com/go-critic/go-critic) — Go source code linter that maintains checks which are currently not implemented in other linters.
 
@@ -1477,6 +1567,8 @@ YAPF follows a distinctive methodology, originating from the 'clang-format' tool
 
 - [htmlbeautifier](https://github.com/threedaymonk/htmlbeautifier) — A normaliser/beautifier for HTML that also understands embedded Ruby. Ideal for tidying up Rails templates.
 
+- [Packwerk](https://github.com/Shopify/packwerk#installation) — A Ruby gem for modularizing Rails applications and checking dependencies across package boundaries.
+
 - [rails_best_practices](https://rails-bestpractices.com) — A code metric tool for Rails projects
 
 - [reek](https://github.com/troessner/reek) — Code smell detector for Ruby.
@@ -1589,6 +1681,8 @@ YAPF follows a distinctive methodology, originating from the 'clang-format' tool
 - [cargo-expand](https://github.com/dtolnay/cargo-expand) — Cargo subcommand to show result of macro expansion  and #[derive] expansion applied to the current crate.  This is a wrapper around a more verbose compiler command.
 
 - [cargo-geiger](https://github.com/geiger-rs/cargo-geiger) — A cargo plugin for analysing the usage of unsafe Rust code Provides statistical output to aid security auditing
+
+- [cargo-machete](https://github.com/bnjbvr/cargo-machete) — A Cargo subcommand that finds potentially unused dependencies in Rust projects and workspaces.
 
 - [cargo-semver-checks](https://crates.io/crates/cargo-semver-checks) — Scan your Rust crate releases for semver violations. It can be used either directly via the CLI, as a GitHub Action in CI,  or via release managers like `release-plz`. It found semver violations in  [more than 1 in 6 of the top 1000 most-downloaded crates](https://predr.ag/blog/semver-violations-are-common-better-tooling-is-the-answer/) on crates.io.
 
@@ -1790,9 +1884,15 @@ It removes a feature of a dependency and then compiles the project to see if it 
 <h2>Swift</h2>
 
 
+- [Harmonize](https://github.com/perrystreetsoftware/Harmonize#installation) — A Swift library for enforcing code structure and architecture by expressing lint rules as unit tests.
+
+- [swift-format](https://github.com/swiftlang/swift-format#installation) — The Swift project's formatter and formatting linter for Swift source code.
+
 - [SwiftFormat](https://github.com/nicklockwood/SwiftFormat) — A library and command-line formatting tool for reformatting Swift code.
 
 - [SwiftLint](https://realm.github.io/SwiftLint) — A tool to enforce Swift style and conventions.
+
+- [SwiftPM API compatibility check](https://github.com/swiftlang/swift-package-manager/blob/main/Sources/PackageManagerDocs/Documentation.docc/Package/PackageDiagnoseAPIBreakingChange.md) — The Swift Package Manager command for diagnosing breaking changes to a package's Swift module APIs against a baseline revision.
 
 
 
@@ -1824,6 +1924,10 @@ It removes a feature of a dependency and then compiles the project to see if it 
 - [Angular ESLint](https://github.com/angular-eslint/angular-eslint#readme) — Linter for Angular projects
 
 - [fta](https://ftaproject.dev/) — Rust-based static analysis for TypeScript projects
+
+- [Sheriff](https://sheriff-arch.github.io/sheriff/) — Enforces TypeScript module boundaries and dependency rules using module tags, with a CLI and an ESLint integration.
+
+- [TypeScript (tsc)](https://www.typescriptlang.org/) — The official TypeScript compiler can check a project's types without emitting JavaScript.
 
 - [TypeScript ESLint](https://github.com/typescript-eslint/typescript-eslint) — TypeScript language extension for eslint.
 
@@ -1945,7 +2049,7 @@ It supports multiple languages and is designed to be extensible, allowing you to
 
 - [Better Code Hub](https://bettercodehub.com) :copyright: — Better Code Hub checks your GitHub codebase against 10 engineering guidelines devised by the authority in software quality, Software Improvement Group.
 
-- [biome](https://biomejs.dev) — A toolchain for web projects, aimed to provide functionalities to maintain them. Biome formats and lints code in a fraction of a second. It is the successor to Rome. It is designed to eventually replace Biome is designed to eventually replace Babel, ESLint, webpack, Prettier, Jest, and others.
+- [biome](https://biomejs.dev) — A formatter and linter for JavaScript, TypeScript, and other web project files.
 
 - [BlockWatch](https://github.com/mennanov/blockwatch) — A language-agnostic linter that keeps code, documentation, and configuration in sync and enforces strict formatting and validation rules.
 
@@ -1994,6 +2098,8 @@ It supports multiple languages and is designed to be extensible, allowing you to
 - [DeepSource](https://deepsource.com) :copyright: — In-depth static analysis to find issues in verticals of bug risks, security, anti-patterns, performance, documentation and style. Native integrations with GitHub, GitLab and Bitbucket. Less than 5% false positives.
 
 - [deleaker](https://www.deleaker.com/) :copyright: — Deleaker is a memory leak detection tool for C++, .NET, and Delphi, integrating with Visual Studio, Qt Creator, and RAD Studio or running as a standalone application. It helps developers find and fix memory, GDI, and handle leaks efficiently.
+
+- [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) — Validates and visualizes JavaScript and TypeScript module dependencies using configurable rules.
 
 - [Depends](https://github.com/multilang-depends/depends) — Analyses the comprehensive dependencies of code elements for Java, C/C++, Ruby.
 
@@ -2054,6 +2160,8 @@ It supports multiple languages and is designed to be extensible, allowing you to
 
 - [Klocwork](https://www.perforce.com/products/klocwork) :copyright: — Quality and Security Static analysis for C/C++, Java and C#.
 
+- [Knip](https://knip.dev/) — Finds unused files, exports, and dependencies in JavaScript and TypeScript projects.
+
 - [LGTM](https://lgtm.com/) :copyright: — Find security vulnerabilities, variants, and critical code quality issues using CodeQL queries over source code. Automatic PR code review; free for open source. Formerly semmle. It supports public Git repositories hosted on Bitbucket Cloud, GitHub.com, GitLab.com.
 
 - [lizard](https://github.com/terryyin/lizard) — Lizard is an extensible Cyclomatic Complexity Analyzer for many programming languages  including C/C++ (doesn't require all the header files or Java imports).  It also does copy-paste detection (code clone detection/code duplicate detection) and many other forms of static code analysis. Counts lines of code without comments, CCN (cyclomatic complexity number), token count of functions, parameter count of functions.
@@ -2113,6 +2221,8 @@ orchestration to ensure zero breaking changes. Specialized for React, Next.js, a
 - [Qwiet AI](https://qwiet.ai/) :copyright: — Identify vulnerabilities that are unique to your code base before they reach production. Leverages the Code Property Graph (CPG) to run its analyses concurrently in a single graph of graphs. Automatically finds business logic flaws in dev like hardcoded secrets and logic bombs
 
 - [REA](https://rea.tools/) — Local CLI and MCP server for static analysis of native binaries, .NET assemblies, and JavaScript and Electron bundles. Reports binary hardening flags, dependencies, and release exposure such as shipped source maps, with supporting evidence. The release audit can fail a build at a chosen severity.
+
+- [React Doctor](https://react.doctor/docs) :copyright: — Scans React projects for issues in areas such as effects, component structure, accessibility, and performance. The source is available under a modified MIT license with use restrictions.
 
 - [relint](https://github.com/codingjoe/relint) — A static file linter that allows you to write custom rules using regular expressions (RegEx).
 
@@ -2353,6 +2463,10 @@ orchestration to ensure zero breaking changes. Specialized for React, Next.js, a
 
 
 - [AI Guard](https://getaiguard.dev) — ESLint plugin and CLI for problems common in AI-generated JavaScript and TypeScript, such as floating promises, empty catch blocks, hardcoded secrets, SQL built from strings, routes without auth middleware, placeholder implementations and tests that cannot fail. Also reports changes that weaken checks, such as skipped tests or lowered coverage, and outputs SARIF for GitHub Code Scanning. Rules also run in Oxlint.
+
+- [Harmonize](https://github.com/perrystreetsoftware/Harmonize#installation) — A Swift library for enforcing code structure and architecture by expressing lint rules as unit tests.
+
+- [React Doctor](https://react.doctor/docs) :copyright: — Scans React projects for issues in areas such as effects, component structure, accessibility, and performance. The source is available under a modified MIT license with use restrictions.
 
 - [Skylos](https://skylos.dev) — Open-source PR gate that checks what AI coding agents changed before merge: deleted or skipped tests, packages that do not exist, security bugs, secrets, vulnerable dependencies, quality regressions and dead code. Deepest in Python, TypeScript/JavaScript and Java. Go, PHP and Dart get dead-code and security checks. Checks GitHub Actions, GitLab CI and Dockerfiles too. Runs locally without an account. GitHub Action, agent hooks for Claude Code, Codex and Cursor, VS Code extension and MCP server.
 
@@ -3199,6 +3313,8 @@ but with the following improvements:
 
 - [DatabaseConsistency](https://github.com/djezzzl/database_consistency) — The tool to avoid various issues due to inconsistencies and inefficiencies between a database schema and application models.
 
+- [Packwerk](https://github.com/Shopify/packwerk#installation) — A Ruby gem for modularizing Rails applications and checking dependencies across package boundaries.
+
 - [Skunk](https://github.com/fastruby/skunk) — A SkunkScore Calculator for Ruby Code -- Find the most complicated code without test coverage!
 
 
@@ -3217,6 +3333,14 @@ but with the following improvements:
 - **Traceroute** :warning: — A Rake task gem that helps you find the unused routes and controller actions for your Rails 3+ app.
 
 </details>
+
+
+
+<a id="react"></a>
+<h2>React</h2>
+
+
+- [React Doctor](https://react.doctor/docs) :copyright: — Scans React projects for issues in areas such as effects, component structure, accessibility, and performance. The source is available under a modified MIT license with use restrictions.
 
 
 
@@ -3550,6 +3674,10 @@ TruffleHog is an open source secret-scanning engine that resolves exposed secret
 - [GitStats](https://github.com/shenxianpeng/gitstats) — Generates a static HTML report from a Git repository's history: activity, authors, code ownership, hotspots and bus factor, file churn, tags and lines of code over time. It also counts the commits that name an AI coding assistant (agent accounts, Co-authored-by and Assisted-by lines). Works on any Git repository with only git and Python, writes JSON, compares several repositories, and runs as a GitHub Action.
 
 - [HasMySecretLeaked](https://gitguardian.com/hasmysecretleaked) :copyright: — HasMySecretLeaked is a project from GitGuardian that aims to help individual users and organizations search across 20 million exposed secrets to verify if their  developer secrets have leaked on public repositories, gists, and issues on GitHub projects.
+
+- [Lefthook](https://lefthook.dev/) — A Git hook manager that runs configured commands on developer workflows.
+
+- [prek](https://prek.j178.dev/) — A Git hook runner that supports pre-commit configuration files.
 
 
 

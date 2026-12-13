@@ -1449,7 +1449,7 @@
     "source": "https://github.com/biomejs/biome",
     "pricing": null,
     "plans": null,
-    "description": "A toolchain for web projects, aimed to provide functionalities to maintain them. Biome formats and lints code in a fraction of a second. It is the successor to Rome. It is designed to eventually replace Biome is designed to eventually replace Babel, ESLint, webpack, Prettier, Jest, and others.",
+    "description": "A formatter and linter for JavaScript, TypeScript, and other web project files.",
     "discussion": null,
     "deprecated": null,
     "resources": null,
@@ -2264,6 +2264,38 @@
     "discussion": null,
     "deprecated": true,
     "resources": null,
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
+  "cargo-machete": {
+    "name": "cargo-machete",
+    "categories": [
+      "linter"
+    ],
+    "languages": [
+      "rust"
+    ],
+    "other": [],
+    "licenses": [
+      "MIT License"
+    ],
+    "types": [
+      "cli"
+    ],
+    "homepage": "https://github.com/bnjbvr/cargo-machete",
+    "source": "https://github.com/bnjbvr/cargo-machete",
+    "pricing": null,
+    "plans": null,
+    "description": "A Cargo subcommand that finds potentially unused dependencies in Rust projects and workspaces.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": [
+      {
+        "title": "Installation guide",
+        "url": "https://github.com/bnjbvr/cargo-machete#installation"
+      }
+    ],
     "reviews": null,
     "demos": null,
     "wrapper": null
@@ -5756,6 +5788,34 @@
     "demos": null,
     "wrapper": null
   },
+  "dependency-cruiser": {
+    "name": "dependency-cruiser",
+    "categories": [
+      "linter"
+    ],
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "other": [],
+    "licenses": [
+      "MIT License"
+    ],
+    "types": [
+      "cli"
+    ],
+    "homepage": "https://github.com/sverweij/dependency-cruiser",
+    "source": "https://github.com/sverweij/dependency-cruiser",
+    "pricing": null,
+    "plans": null,
+    "description": "Validates and visualizes JavaScript and TypeScript module dependencies using configurable rules.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": null,
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
   "depends": {
     "name": "Depends",
     "categories": [
@@ -8786,6 +8846,33 @@
     "demos": null,
     "wrapper": null
   },
+  "go-arch-lint": {
+    "name": "go-arch-lint",
+    "categories": [
+      "linter"
+    ],
+    "languages": [
+      "go"
+    ],
+    "other": [],
+    "licenses": [
+      "MIT License"
+    ],
+    "types": [
+      "cli"
+    ],
+    "homepage": "https://github.com/fe3dback/go-arch-lint",
+    "source": "https://github.com/fe3dback/go-arch-lint",
+    "pricing": null,
+    "plans": null,
+    "description": "Checks Go package dependencies against declarative architecture rules.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": null,
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
   "go-ast": {
     "name": "go/ast",
     "categories": [
@@ -9764,6 +9851,33 @@
     "pricing": null,
     "plans": null,
     "description": "Tool for writing clean and consistent HAML.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": null,
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
+  "harmonize": {
+    "name": "Harmonize",
+    "categories": [
+      "linter"
+    ],
+    "languages": [
+      "swift"
+    ],
+    "other": [
+      "ai-generated-code"
+    ],
+    "licenses": [
+      "Apache-2.0"
+    ],
+    "types": [],
+    "homepage": "https://github.com/perrystreetsoftware/Harmonize#installation",
+    "source": "https://github.com/perrystreetsoftware/Harmonize",
+    "pricing": null,
+    "plans": null,
+    "description": "A Swift library for enforcing code structure and architecture by expressing lint rules as unit tests.",
     "discussion": null,
     "deprecated": null,
     "resources": null,
@@ -11543,6 +11657,39 @@
     "demos": null,
     "wrapper": null
   },
+  "knip": {
+    "name": "Knip",
+    "categories": [
+      "linter"
+    ],
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "other": [],
+    "licenses": [
+      "ISC"
+    ],
+    "types": [
+      "cli"
+    ],
+    "homepage": "https://knip.dev/",
+    "source": "https://github.com/webpro-nl/knip",
+    "pricing": null,
+    "plans": null,
+    "description": "Finds unused files, exports, and dependencies in JavaScript and TypeScript projects.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": [
+      {
+        "title": "Getting started",
+        "url": "https://knip.dev/overview/getting-started"
+      }
+    ],
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
   "krane": {
     "name": "krane",
     "categories": [
@@ -12006,6 +12153,38 @@
     "discussion": null,
     "deprecated": null,
     "resources": null,
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
+  "lefthook": {
+    "name": "Lefthook",
+    "categories": [
+      "meta"
+    ],
+    "languages": [],
+    "other": [
+      "git"
+    ],
+    "licenses": [
+      "MIT License"
+    ],
+    "types": [
+      "cli"
+    ],
+    "homepage": "https://lefthook.dev/",
+    "source": "https://github.com/evilmartians/lefthook",
+    "pricing": null,
+    "plans": null,
+    "description": "A Git hook manager that runs configured commands on developer workflows.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": [
+      {
+        "title": "Installation guide",
+        "url": "https://lefthook.dev/install/"
+      }
+    ],
     "reviews": null,
     "demos": null,
     "wrapper": null
@@ -14427,6 +14606,35 @@
     "demos": null,
     "wrapper": null
   },
+  "packwerk": {
+    "name": "Packwerk",
+    "categories": [
+      "linter"
+    ],
+    "languages": [
+      "ruby"
+    ],
+    "other": [
+      "rails"
+    ],
+    "licenses": [
+      "MIT License"
+    ],
+    "types": [
+      "cli"
+    ],
+    "homepage": "https://github.com/Shopify/packwerk#installation",
+    "source": "https://github.com/Shopify/packwerk",
+    "pricing": null,
+    "plans": null,
+    "description": "A Ruby gem for modularizing Rails applications and checking dependencies across package boundaries.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": null,
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
   "paprika": {
     "name": "paprika",
     "categories": [
@@ -16143,6 +16351,38 @@
     "demos": null,
     "wrapper": null
   },
+  "prek": {
+    "name": "prek",
+    "categories": [
+      "meta"
+    ],
+    "languages": [],
+    "other": [
+      "git"
+    ],
+    "licenses": [
+      "MIT License"
+    ],
+    "types": [
+      "cli"
+    ],
+    "homepage": "https://prek.j178.dev/",
+    "source": "https://github.com/j178/prek",
+    "pricing": null,
+    "plans": null,
+    "description": "A Git hook runner that supports pre-commit configuration files.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": [
+      {
+        "title": "Installation guide",
+        "url": "https://prek.j178.dev/installation/"
+      }
+    ],
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
   "prettier": {
     "name": "Prettier",
     "categories": [
@@ -17686,6 +17926,50 @@
       {
         "title": "Release exposure audit",
         "url": "https://github.com/morluto/rea/blob/main/docs/release-exposure.md"
+      }
+    ],
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
+  "react-doctor": {
+    "name": "React Doctor",
+    "categories": [
+      "linter"
+    ],
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "other": [
+      "ai-generated-code",
+      "react"
+    ],
+    "licenses": [
+      "proprietary"
+    ],
+    "types": [
+      "cli"
+    ],
+    "homepage": "https://react.doctor/docs",
+    "source": "https://github.com/millionco/react-doctor",
+    "pricing": null,
+    "plans": null,
+    "description": "Scans React projects for issues in areas such as effects, component structure, accessibility, and performance. The source is available under a modified MIT license with use restrictions.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": [
+      {
+        "title": "License terms for the CLI",
+        "url": "https://github.com/millionco/react-doctor/blob/main/packages/react-doctor/LICENSE"
+      },
+      {
+        "title": "Metabase audit with findings and corresponding code changes",
+        "url": "https://github.com/metabase/metabase/pull/88931"
+      },
+      {
+        "title": "Scaffold UI before-and-after analysis with code changes",
+        "url": "https://github.com/scaffold-eth/scaffold-ui/pull/120"
       }
     ],
     "reviews": null,
@@ -19456,6 +19740,33 @@
     "pricing": null,
     "plans": null,
     "description": "A syntax highlighter and a tool to semi-automate the rewriting of scripts to ShellCheck conformance, mainly focused on quoting.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": null,
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
+  "sheriff": {
+    "name": "Sheriff",
+    "categories": [
+      "linter"
+    ],
+    "languages": [
+      "typescript"
+    ],
+    "other": [],
+    "licenses": [
+      "MIT License"
+    ],
+    "types": [
+      "cli"
+    ],
+    "homepage": "https://sheriff-arch.github.io/sheriff/",
+    "source": "https://github.com/sheriff-arch/sheriff",
+    "pricing": null,
+    "plans": null,
+    "description": "Enforces TypeScript module boundaries and dependency rules using module tags, with a CLI and an ESLint integration.",
     "discussion": null,
     "deprecated": null,
     "resources": null,
@@ -21365,6 +21676,33 @@
     "demos": null,
     "wrapper": null
   },
+  "swift-format": {
+    "name": "swift-format",
+    "categories": [
+      "formatter"
+    ],
+    "languages": [
+      "swift"
+    ],
+    "other": [],
+    "licenses": [
+      "Apache-2.0"
+    ],
+    "types": [
+      "cli"
+    ],
+    "homepage": "https://github.com/swiftlang/swift-format#installation",
+    "source": "https://github.com/swiftlang/swift-format",
+    "pricing": null,
+    "plans": null,
+    "description": "The Swift project's formatter and formatting linter for Swift source code.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": null,
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
   "swiftformat": {
     "name": "SwiftFormat",
     "categories": [
@@ -21428,6 +21766,33 @@
     "reviews": [
       "https://plugins.jetbrains.com/plugin/9175-swiftlint"
     ],
+    "demos": null,
+    "wrapper": null
+  },
+  "swiftpm-api-compatibility-check": {
+    "name": "SwiftPM API compatibility check",
+    "categories": [
+      "linter"
+    ],
+    "languages": [
+      "swift"
+    ],
+    "other": [],
+    "licenses": [
+      "Apache-2.0"
+    ],
+    "types": [
+      "cli"
+    ],
+    "homepage": "https://github.com/swiftlang/swift-package-manager/blob/main/Sources/PackageManagerDocs/Documentation.docc/Package/PackageDiagnoseAPIBreakingChange.md",
+    "source": "https://github.com/swiftlang/swift-package-manager",
+    "pricing": null,
+    "plans": null,
+    "description": "The Swift Package Manager command for diagnosing breaking changes to a package's Swift module APIs against a baseline revision.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": null,
+    "reviews": null,
     "demos": null,
     "wrapper": null
   },
@@ -22673,6 +23038,38 @@
       {
         "title": "VSCode ESLint, Prettier & Airbnb Style Guide Setup",
         "url": "https://www.youtube.com/watch?v=SydnKbGc7W8"
+      }
+    ],
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
+  "typescript-tsc": {
+    "name": "TypeScript (tsc)",
+    "categories": [
+      "linter"
+    ],
+    "languages": [
+      "typescript"
+    ],
+    "other": [],
+    "licenses": [
+      "Apache-2.0"
+    ],
+    "types": [
+      "cli"
+    ],
+    "homepage": "https://www.typescriptlang.org/",
+    "source": "https://github.com/microsoft/TypeScript",
+    "pricing": null,
+    "plans": null,
+    "description": "The official TypeScript compiler can check a project's types without emitting JavaScript.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": [
+      {
+        "title": "Installation guide",
+        "url": "https://www.typescriptlang.org/download/"
       }
     ],
     "reviews": null,
