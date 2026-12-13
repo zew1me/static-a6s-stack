@@ -1124,6 +1124,39 @@
     "demos": null,
     "wrapper": null
   },
+  "basedpyright": {
+    "name": "BasedPyright",
+    "categories": [
+      "linter"
+    ],
+    "languages": [
+      "python"
+    ],
+    "other": [],
+    "licenses": [
+      "MIT License"
+    ],
+    "types": [
+      "cli",
+      "ide-plugin"
+    ],
+    "homepage": "https://docs.basedpyright.com/",
+    "source": "https://github.com/DetachHead/basedpyright",
+    "pricing": null,
+    "plans": null,
+    "description": "A fork of Pyright with additional type checking rules, stricter defaults, and language server improvements.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": [
+      {
+        "title": "Installation guide",
+        "url": "https://docs.basedpyright.com/latest/installation/command-line-and-language-server/"
+      }
+    ],
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
   "bashate": {
     "name": "bashate",
     "categories": [
@@ -10673,6 +10706,33 @@
     "demos": null,
     "wrapper": null
   },
+  "isort": {
+    "name": "isort",
+    "categories": [
+      "formatter"
+    ],
+    "languages": [
+      "python"
+    ],
+    "other": [],
+    "licenses": [
+      "MIT License"
+    ],
+    "types": [
+      "cli"
+    ],
+    "homepage": "https://pycqa.github.io/isort/",
+    "source": "https://github.com/PyCQA/isort",
+    "pricing": null,
+    "plans": null,
+    "description": "Sorts and groups Python imports and checks import order without rewriting files.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": null,
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
   "jakstab": {
     "name": "Jakstab",
     "categories": [
@@ -18519,7 +18579,8 @@
   "ruff": {
     "name": "ruff",
     "categories": [
-      "linter"
+      "linter",
+      "formatter"
     ],
     "languages": [
       "python"
@@ -18531,11 +18592,11 @@
     "types": [
       "cli"
     ],
-    "homepage": "https://astral.sh/ruff",
-    "source": "https://github.com/charliermarsh/ruff",
+    "homepage": "https://docs.astral.sh/ruff/",
+    "source": "https://github.com/astral-sh/ruff",
     "pricing": null,
     "plans": null,
-    "description": "Fast Python linter, written in Rust. 10-100x faster than existing linters. Compatible with Python 3.10. Supports file watcher.",
+    "description": "A fast Python linter and formatter written in Rust, with autofixes for many lint rules.",
     "discussion": null,
     "deprecated": null,
     "resources": [
@@ -24225,6 +24286,38 @@
     "discussion": null,
     "deprecated": null,
     "resources": null,
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
+  "zuban": {
+    "name": "Zuban",
+    "categories": [
+      "linter"
+    ],
+    "languages": [
+      "python"
+    ],
+    "other": [],
+    "licenses": [
+      "AGPL-3.0-only"
+    ],
+    "types": [
+      "cli"
+    ],
+    "homepage": "https://docs.zubanls.com/",
+    "source": "https://github.com/zubanls/zuban",
+    "pricing": null,
+    "plans": null,
+    "description": "A Python type checker and language server written in Rust, with a mypy compatibility mode.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": [
+      {
+        "title": "Installation guide",
+        "url": "https://docs.zubanls.com/en/latest/installation.html"
+      }
+    ],
     "reviews": null,
     "demos": null,
     "wrapper": null

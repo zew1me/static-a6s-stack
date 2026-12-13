@@ -1,37 +1,60 @@
-<!-- 🚨🚨 DON'T EDIT THIS FILE DIRECTLY. Edit files in `data/tools/` instead. 🚨🚨 -->
+<!-- Generated file. Edit data/tools/ for tool entries or ci/crates/render/templates/README.md for page text. -->
 
-<a href="https://analysis-tools.dev/">
-  <img alt="Analysis Tools Website" src="https://raw.githubusercontent.com/analysis-tools-dev/assets/master/static/redesign.svg" />
-</a>
+# Static Analysis Stack
 
-This repository lists **static analysis tools** for all programming languages, build tools, config files and more. The focus is on tools which improve code quality such as linters and formatters.
-The official website, [analysis-tools.dev](https://analysis-tools.dev/) is based on this repository and adds rankings, user comments, and additional resources like videos for each tool.
+This is my fork of [Static Analysis Tools](https://github.com/analysis-tools-dev/static-analysis). It highlights my preferred static analysis tools for the languages I know and use, then keeps the full upstream catalog available for reference.
 
-[![Website](https://img.shields.io/badge/Website-Online-2B5BAE)](https://analysis-tools.dev)
-[![CI](https://github.com/analysis-tools-dev/static-analysis/workflows/CI/badge.svg)](https://github.com/analysis-tools-dev/static-analysis/actions/workflows/ci.yml)
-[![Links](https://github.com/analysis-tools-dev/static-analysis/actions/workflows/links.yml/badge.svg)](https://github.com/analysis-tools-dev/static-analysis/actions/workflows/links.yml)
+## Preferred stack
 
-## Sponsors
+These are fork-specific picks, not upstream recommendations. All tools also appear in the full catalog below.
 
-Thank you to CodeRabbit for sponsoring this project, and to everyone who has supported it over the years.
+### Recommended
 
-<a href="https://coderabbit.ai">
-  <img width="200px" alt="CodeRabbit" src="https://raw.githubusercontent.com/analysis-tools-dev/assets/master/static/sponsors/code-rabbit.svg" />
-</a>
+- [ruff](https://docs.astral.sh/ruff/) `lint` `format` `import-sorting` — Default linter and formatter. Enable the `I` lint rules for import sorting; `ruff format` alone doesn’t sort imports.
+- [vulture](https://github.com/jendrikseipp/vulture) `dead-code` — Find unused definitions beyond unused imports and local variables. Review findings before deleting code reached dynamically.
 
-Support this project through [GitHub Sponsors](https://github.com/sponsors/analysis-tools-dev) or [Open Collective](https://opencollective.com/analysis-tools).
+### Type checking: choose one per project
 
-## Meaning of symbols
+Pick the checker that fits your project’s typing rules, framework support, and editor workflow. You don’t need to run all of them.
+
+- [pyrefly](https://pyrefly.org/) `typecheck` — A Rust-based checker and language server. Try it against your project’s typing and editor needs.
+- [ty](https://docs.astral.sh/ty/) `typecheck` — A fast Rust-based checker. Try it on the project and check that its diagnostics and editor integration fit.
+
+### Not recommended for new projects
+
+These aren’t defaults for this stack. They may still be maintained or useful in existing projects.
+
+- [BasedPyright](https://docs.basedpyright.com/) `typecheck` — Prefer ty or Pyrefly for new projects in this stack. Existing projects may still rely on BasedPyright-specific rules or settings.
+- [Black](https://black.readthedocs.io/en/stable) `format` — Use Ruff’s formatter for new projects. Existing Black projects may choose to avoid formatting churn.
+- [flake8](https://github.com/PyCQA/flake8) `lint` — Use Ruff for linting. Check for required Flake8 plugins that Ruff does not cover before migrating.
+- [isort](https://pycqa.github.io/isort/) `import-sorting` — Prefer Ruff’s import sorting for new projects. Keep isort where you rely on settings or sorting behavior Ruff doesn’t match.
+- [mypy](http://www.mypy-lang.org) `typecheck` — Choose ty or Pyrefly for new projects. Keep mypy where plugins or established CI require it.
+- [pycodestyle](https://pycodestyle.pycqa.org/en/latest) `lint` — Formerly called pep8. Use Ruff’s pycodestyle rules for style checks in this stack; enable the rules you need.
+
+### Modern tools to evaluate
+
+Promising options for specific needs, not part of the recommended stack.
+
+- [Griffe](https://mkdocstrings.github.io/griffe/) `api-compatibility` — Evaluate if you publish a Python library and want to catch breaking changes to its public API.
+- [jedi](https://jedi.readthedocs.io/en/latest) `editor` `autocomplete` — Consider for Python completion and go-to-definition in editors that support Jedi. It complements rather than replaces ty or Pyrefly.
+- [pip-audit](https://github.com/pypa/pip-audit) `security` — Evaluate for known vulnerabilities in installed or declared dependencies. It complements rather than replaces source linting.
+- [Zuban](https://docs.zubanls.com/) `typecheck` — Not yet tried in this stack. Worth evaluating if you want to migrate a project that uses mypy configuration or flags.
+
+## Full catalog
+
+The catalog covers linters, formatters, and other static analysis tools. See the [upstream website](https://analysis-tools.dev/) for rankings, comments, and additional resources.
+
+### Meaning of symbols
 
 - :copyright: stands for proprietary software. All other tools are open source.
 - :information_source: indicates that the community does not recommend the tool for new projects. The icon links to the discussion issue.
 - :warning: means that the tool was not updated for more than one year, or its repository was archived.
 
-Contributions are welcome for tools that already meet the [contribution criteria](CONTRIBUTING.md): at least six months of history, 20 GitHub stars, and more than one human contributor. **Please do not submit tools before they qualify.** Pull requests with verified criteria failures will be closed; you are welcome to resubmit once all criteria are met.
+See the [contribution criteria](CONTRIBUTING.md) before proposing a new catalog entry. For changes to this fork’s preferred stack, see [how to mark a stack pick](CONTRIBUTING.md#preferred-stack-fork-only).
 
 Also check out the sister project, [awesome-dynamic-analysis](https://github.com/mre/awesome-dynamic-analysis).
 
-## Table of Contents
+### Table of Contents
 
 #### [Programming Languages](#programming-languages-1)
 
@@ -1239,6 +1262,8 @@ It uses the pycodestyle utility to determine what parts of the code needs to be 
 
 - [bandit](https://bandit.readthedocs.io/en/latest) — A tool to find common security issues in Python code.
 
+- [BasedPyright](https://docs.basedpyright.com/) — A fork of Pyright with additional type checking rules, stricter defaults, and language server improvements.
+
 - [Black](https://black.readthedocs.io/en/stable) — The uncompromising Python code formatter.
 
 - [Dlint](https://github.com/dlint-py/dlint) — A tool for ensuring Python code is secure.
@@ -1248,6 +1273,8 @@ It uses the pycodestyle utility to determine what parts of the code needs to be 
 - [flake8](https://github.com/PyCQA/flake8) — A wrapper around `pyflakes`, `pycodestyle` and `mccabe`.
 
 - [Griffe](https://mkdocstrings.github.io/griffe/) — Signatures for entire Python programs. Extract the structure, the frame, the skeleton of your project, to generate API documentation or find breaking changes in your API.
+
+- [isort](https://pycqa.github.io/isort/) — Sorts and groups Python imports and checks import order without rewriting files.
 
 - [jedi](https://jedi.readthedocs.io/en/latest) — Autocompletion/static analysis library for Python.
 
@@ -1289,7 +1316,7 @@ It uses the pycodestyle utility to determine what parts of the code needs to be 
 
 - [refurb](https://github.com/dosisod/refurb) — A tool for refurbishing and modernizing Python codebases. Refurb is heavily inspired by clippy, the built-in linter for Rust.
 
-- [ruff](https://astral.sh/ruff) — Fast Python linter, written in Rust. 10-100x faster than existing linters. Compatible with Python 3.10. Supports file watcher.
+- [ruff](https://docs.astral.sh/ruff/) — A fast Python linter and formatter written in Rust, with autofixes for many lint rules.
 
 - [Safety](https://safetycli.com/) — Python dependency vulnerability scanner designed to enhance software supply chain security by detecting packages with known vulnerabilities. Checks Python dependencies against a database of known security vulnerabilities and provides detailed reports. Supports CI/CD integration and multiple output formats.
 
@@ -1302,6 +1329,8 @@ It uses the pycodestyle utility to determine what parts of the code needs to be 
 - [wemake-python-styleguide](https://wemake-python-styleguide.rtfd.io/) — The strictest and most opinionated python linter ever.
 
 - [wily](https://github.com/tonybaloney/wily) — A command-line tool for archiving, exploring and graphing the complexity of Python source code.
+
+- [Zuban](https://docs.zubanls.com/) — A Python type checker and language server written in Rust, with a mypy compatibility mode.
 
 
 
@@ -3545,5 +3574,4 @@ To the extent possible under law, [Matthias Endler](https://endler.dev) has waiv
 The underlying source code used to format and display that content is licensed under the MIT license.
 
 
-Title image [Designed by Freepik](https://www.freepik.com).
 
