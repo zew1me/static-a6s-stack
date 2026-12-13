@@ -1,7 +1,7 @@
 use slug::slugify;
 use stats::StatsRaw;
 use std::collections::BTreeMap;
-use types::{Api, ApiEntry, Catalog, Collection, Entry, Tag, Type};
+use types::{Api, ApiEntry, Catalog, Collection, Entry, Stack, StackStatus, Tag, Type};
 
 mod deprecation;
 pub mod stats;
@@ -63,7 +63,23 @@ pub fn create_catalog(
         }
     }
 
+    let mut stack = Stack::default();
+    for entry in entries {
+        let Some(pick) = &entry.stack else { continue };
+        let bucket = match pick.status {
+            StackStatus::NotRecommended => &mut stack.not_recommended,
+            _ if entry.is_deprecated() => continue,
+            StackStatus::Recommended if pick.roles.iter().any(|role| role == "typecheck") => {
+                &mut stack.type_checkers
+            }
+            StackStatus::Recommended => &mut stack.recommended,
+            StackStatus::Evaluate => &mut stack.evaluate,
+        };
+        bucket.push(entry.clone());
+    }
+
     Catalog {
+        stack,
         linters,
         others,
         multi: multi.into_iter().cloned().collect(),
@@ -163,6 +179,7 @@ mod tests {
             description: "Example tool".into(),
             discussion: None,
             deprecated: None,
+            stack: None,
             resources: None,
             reviews: None,
             demos: None,
@@ -182,6 +199,7 @@ mod tests {
         deprecated.discussion = Some("https://example.com/discussion".into());
         let tools = vec![deprecated, active];
         let catalog = Catalog {
+            stack: Stack::default(),
             linters: BTreeMap::from([(tag("Rust", "rust", Type::Language), tools.clone())]),
             others: BTreeMap::from([(tag("Security", "security", Type::Other), tools.clone())]),
             multi: tools,
@@ -258,6 +276,7 @@ mod tests {
         explicitly_active.deprecated = Some(false);
         for tools in [vec![], vec![entry(&tags)?], vec![explicitly_active]] {
             let markdown = Catalog {
+                stack: Stack::default(),
                 linters: BTreeMap::new(),
                 others: BTreeMap::new(),
                 multi: tools,
@@ -274,6 +293,7 @@ mod tests {
         let mut tool = entry(&[tag("Rust", "rust", Type::Language)])?;
         tool.deprecated = Some(true);
         let markdown = Catalog {
+            stack: Stack::default(),
             linters: BTreeMap::new(),
             others: BTreeMap::new(),
             multi: vec![tool],

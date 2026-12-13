@@ -59,6 +59,23 @@ pub enum Category {
     Meta,
 }
 
+/// Fork-specific guidance, separate from catalog tags and maintenance status.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct StackPick {
+    pub status: StackStatus,
+    pub roles: Vec<String>,
+    pub note: String,
+}
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "kebab-case")]
+pub enum StackStatus {
+    Recommended,
+    NotRecommended,
+    Evaluate,
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 pub struct ParsedEntry {
     pub name: EntryName,
@@ -73,6 +90,7 @@ pub struct ParsedEntry {
     pub description: String,
     pub discussion: Option<String>,
     pub deprecated: Option<bool>,
+    pub stack: Option<StackPick>,
     pub resources: Option<Vec<Resource>>,
     pub reviews: Option<BTreeSet<String>>,
     pub demos: Option<BTreeSet<String>>,
@@ -105,6 +123,7 @@ pub struct Entry {
     pub description: String,
     pub discussion: Option<String>,
     pub deprecated: Option<bool>,
+    pub stack: Option<StackPick>,
     pub resources: Option<Vec<Resource>>,
     pub reviews: Option<BTreeSet<String>>,
     pub demos: Option<BTreeSet<String>>,
@@ -177,6 +196,7 @@ impl Entry {
             description: p.description,
             discussion: p.discussion,
             deprecated: p.deprecated,
+            stack: p.stack,
             resources: p.resources,
             reviews: p.reviews,
             demos: p.demos,
@@ -211,10 +231,29 @@ pub struct Collection {
 #[derive(Debug, Serialize, Deserialize, Template)]
 #[template(path = "README.md")]
 pub struct Catalog {
+    pub stack: Stack,
     pub linters: EntryMap,
     pub others: EntryMap,
     pub multi: Vec<Entry>,
     pub collections: Vec<Collection>,
+}
+
+#[derive(Debug, Default, Serialize, Deserialize)]
+pub struct Stack {
+    pub recommended: Vec<Entry>,
+    pub type_checkers: Vec<Entry>,
+    pub not_recommended: Vec<Entry>,
+    pub evaluate: Vec<Entry>,
+}
+
+impl Stack {
+    #[must_use]
+    pub const fn is_empty(&self) -> bool {
+        self.recommended.is_empty()
+            && self.type_checkers.is_empty()
+            && self.not_recommended.is_empty()
+            && self.evaluate.is_empty()
+    }
 }
 
 impl Catalog {

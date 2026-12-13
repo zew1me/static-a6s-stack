@@ -63,6 +63,29 @@ Finally, create a pull request with all your changes. You can call `make
 render` to check for errors before.  This is optional, because it will also be
 done when creating a pull request.
 
+### Preferred stack (fork only)
+
+Add a `stack` block to an existing tool in `data/tools/` to include it in the
+fork’s **Preferred stack** section:
+
+```yaml
+stack:
+  status: recommended
+  roles: [lint, format]
+  note: Default linter and formatter for new projects.
+```
+
+Use `recommended`, `not-recommended` (not a default for new projects), or
+`evaluate` (a tool to try, not an endorsement). Omit `stack` for uncurated
+tools. Use short role labels such as `lint`, `format`, `typecheck`, `security`,
+`dead-code`, `patterns`, and `api-compatibility`. Recommended `typecheck`
+entries are listed as alternatives; select one per project.
+
+Curation does not change the full catalog or JSON API. A tool can be actively
+maintained and still be `not-recommended` here. Use `deprecated` only for
+maintenance status; deprecated tools cannot appear as recommendations or
+as tools to evaluate. Leave `stack` metadata out of upstream submissions.
+
 ### Related collections
 
 To add or update a link in “More collections”, edit a YAML file in

@@ -10,3 +10,7 @@ source: 'https://github.com/astral-sh/ty'
 homepage: 'https://docs.astral.sh/ty/'
 description: >-
   An extremely fast Python type checker written in Rust.
+stack:
+  status: recommended
+  roles: [typecheck]
+  note: A fast Rust-based checker. Try it on the project and check that its diagnostics and editor integration fit.

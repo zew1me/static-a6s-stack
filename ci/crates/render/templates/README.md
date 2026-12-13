@@ -1,37 +1,46 @@
-<!-- 🚨🚨 DON'T EDIT THIS FILE DIRECTLY. Edit files in `data/tools/` instead. 🚨🚨 -->
+<!-- Generated file. Edit data/tools/ for tool entries or ci/crates/render/templates/README.md for page text. -->
 
-<a href="https://analysis-tools.dev/">
-  <img alt="Analysis Tools Website" src="https://raw.githubusercontent.com/analysis-tools-dev/assets/master/static/redesign.svg" />
-</a>
+# Static Analysis Stack
 
-This repository lists **static analysis tools** for all programming languages, build tools, config files and more. The focus is on tools which improve code quality such as linters and formatters.
-The official website, [analysis-tools.dev](https://analysis-tools.dev/) is based on this repository and adds rankings, user comments, and additional resources like videos for each tool.
+This is my fork of [Static Analysis Tools](https://github.com/analysis-tools-dev/static-analysis). It highlights my preferred static analysis tools for the languages I know and use, then keeps the full upstream catalog available for reference.
 
-[![Website](https://img.shields.io/badge/Website-Online-2B5BAE)](https://analysis-tools.dev)
-[![CI](https://github.com/analysis-tools-dev/static-analysis/workflows/CI/badge.svg)](https://github.com/analysis-tools-dev/static-analysis/actions/workflows/ci.yml)
-[![Links](https://github.com/analysis-tools-dev/static-analysis/actions/workflows/links.yml/badge.svg)](https://github.com/analysis-tools-dev/static-analysis/actions/workflows/links.yml)
+{% if !stack.is_empty() %}## Preferred stack
 
-## Sponsors
+These are fork-specific picks, not upstream recommendations. All tools also appear in the full catalog below.
 
-Thank you to CodeRabbit for sponsoring this project, and to everyone who has supported it over the years.
+{% if !stack.recommended.is_empty() %}### Recommended
 
-<a href="https://coderabbit.ai">
-  <img width="200px" alt="CodeRabbit" src="https://raw.githubusercontent.com/analysis-tools-dev/assets/master/static/sponsors/code-rabbit.svg" />
-</a>
+{% call stack_list(stack.recommended) %}{% endcall %}
+{% endif %}{% if !stack.type_checkers.is_empty() %}### Type checking: choose one per project
 
-Support this project through [GitHub Sponsors](https://github.com/sponsors/analysis-tools-dev) or [Open Collective](https://opencollective.com/analysis-tools).
+Pick the checker that fits your project’s typing rules, framework support, and editor workflow. You don’t need to run all of them.
 
-## Meaning of symbols
+{% call stack_list(stack.type_checkers) %}{% endcall %}
+{% endif %}{% if !stack.not_recommended.is_empty() %}### Not recommended for new projects
+
+These aren’t defaults for this stack. They may still be maintained or useful in existing projects.
+
+{% call stack_list(stack.not_recommended) %}{% endcall %}
+{% endif %}{% if !stack.evaluate.is_empty() %}### Modern tools to evaluate
+
+Promising options for specific needs, not part of the recommended stack.
+
+{% call stack_list(stack.evaluate) %}{% endcall %}
+{% endif %}{% endif %}## Full catalog
+
+The catalog covers linters, formatters, and other static analysis tools. See the [upstream website](https://analysis-tools.dev/) for rankings, comments, and additional resources.
+
+### Meaning of symbols
 
 - :copyright: stands for proprietary software. All other tools are open source.
 - :information_source: indicates that the community does not recommend the tool for new projects. The icon links to the discussion issue.
 - :warning: means that the tool was not updated for more than one year, or its repository was archived.
 
-Contributions are welcome for tools that already meet the [contribution criteria](CONTRIBUTING.md): at least six months of history, 20 GitHub stars, and more than one human contributor. **Please do not submit tools before they qualify.** Pull requests with verified criteria failures will be closed; you are welcome to resubmit once all criteria are met.
+See the [contribution criteria](CONTRIBUTING.md) before proposing a new catalog entry. For changes to this fork’s preferred stack, see [how to mark a stack pick](CONTRIBUTING.md#preferred-stack-fork-only).
 
 Also check out the sister project, [awesome-dynamic-analysis](https://github.com/mre/awesome-dynamic-analysis).
 
-## Table of Contents
+### Table of Contents
 
 #### [Programming Languages](#programming-languages-1)
 
@@ -96,9 +105,6 @@ Also check out the sister project, [awesome-dynamic-analysis](https://github.com
 To the extent possible under law, [Matthias Endler](https://endler.dev) has waived all copyright and related or neighboring rights to this work.
 The underlying source code used to format and display that content is licensed under the MIT license.
 
-
-Title image [Designed by Freepik](https://www.freepik.com).
-
 {% macro tool_list(entries) -%}
 {% for tool in entries if !tool.is_deprecated() %}
 - [{{ tool.name }}]({{ tool.homepage }}){% if let Some(discussion) = tool.discussion %} [:information_source:](<{{ discussion }}>){% endif %}{% if tool.is_proprietary() %} :copyright:{% endif %} — {{ tool.description }}
@@ -113,4 +119,12 @@ Title image [Designed by Freepik](https://www.freepik.com).
 </details>
 {% endif %}
 {% endfor %}
+{%- endmacro %}
+
+{% macro stack_list(entries) -%}
+{% for tool in entries -%}
+{% if let Some(pick) = tool.stack -%}
+- [{{ tool.name }}]({{ tool.homepage }}){% if tool.is_proprietary() %} :copyright:{% endif %}{% if tool.is_deprecated() %} :warning:{% endif %}{% for role in pick.roles %} `{{ role }}`{% endfor %} — {{ pick.note }}
+{% endif -%}
+{% endfor -%}
 {%- endmacro %}

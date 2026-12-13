@@ -9,3 +9,7 @@ types:
 source: 'https://github.com/jendrikseipp/vulture'
 homepage: 'https://github.com/jendrikseipp/vulture'
 description: 'Find unused classes, functions and variables in Python code.'
+stack:
+  status: recommended
+  roles: [dead-code]
+  note: Find unused definitions beyond unused imports and local variables. Review findings before deleting code reached dynamically.

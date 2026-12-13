@@ -1,0 +1,18 @@
+name: Zuban
+categories:
+  - linter
+tags:
+  - python
+license: AGPL-3.0-only
+types:
+  - cli
+source: https://github.com/zubanls/zuban
+homepage: https://docs.zubanls.com/
+description: A Python type checker and language server written in Rust, with a mypy compatibility mode.
+resources:
+  - title: Installation guide
+    url: https://docs.zubanls.com/en/latest/installation.html
+stack:
+  status: evaluate
+  roles: [typecheck]
+  note: Not yet tried in this stack. Worth evaluating if you want to migrate a project that uses mypy configuration or flags.

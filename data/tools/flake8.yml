@@ -21,3 +21,7 @@ demo:
   - https://aperezhortal.github.io/flake8-dashboard/example_dashboard/index.html
 reviews:
   - https://www.slant.co/options/12632/~flake8-review
+stack:
+  status: not-recommended
+  roles: [lint]
+  note: Use Ruff for linting. Check for required Flake8 plugins that Ruff does not cover before migrating.

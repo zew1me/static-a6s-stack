@@ -12,3 +12,7 @@ description: Autocompletion/static analysis library for Python.
 resources:
   - title: Choosing an Autocomplete for Python
     url: https://www.youtube.com/watch?v=Qa-5mYCqPto
+stack:
+  status: evaluate
+  roles: [editor, autocomplete]
+  note: Consider for Python completion and go-to-definition in editors that support Jedi. It complements rather than replaces ty or Pyrefly.

@@ -15,3 +15,7 @@ description: >-
   Google. Scans Python environments and requirements files to identify
   vulnerable packages and suggests remediation. Supports GitHub Actions,
   pre-commit hooks, and multiple vulnerability service integrations.
+stack:
+  status: evaluate
+  roles: [security]
+  note: Evaluate for known vulnerabilities in installed or declared dependencies. It complements rather than replaces source linting.

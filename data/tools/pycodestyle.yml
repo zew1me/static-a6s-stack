@@ -11,3 +11,7 @@ homepage: 'https://pycodestyle.pycqa.org/en/latest'
 description: >-
   (Formerly `pep8`) Check Python code against some of the style conventions in
   PEP 8.
+stack:
+  status: not-recommended
+  roles: [lint]
+  note: Formerly called pep8. Use Ruff’s pycodestyle rules for style checks in this stack; enable the rules you need.

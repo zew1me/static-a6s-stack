@@ -1,16 +1,19 @@
 name: ruff
 categories:
   - linter
+  - formatter
 tags:
   - python
 license: MIT License
 types:
   - cli
-source: 'https://github.com/charliermarsh/ruff'
-homepage: 'https://astral.sh/ruff'
+source: 'https://github.com/astral-sh/ruff'
+homepage: 'https://docs.astral.sh/ruff/'
 resources:
   - title: Python tooling could be much, much faster (announcement)
     url: https://notes.crmarsh.com/python-tooling-could-be-much-much-faster
-description: >-
-   Fast Python linter, written in Rust. 10-100x faster than existing linters.
-   Compatible with Python 3.10. Supports file watcher.
+description: A fast Python linter and formatter written in Rust, with autofixes for many lint rules.
+stack:
+  status: recommended
+  roles: [lint, format, import-sorting]
+  note: Default linter and formatter. Enable the `I` lint rules for import sorting; `ruff format` alone doesn’t sort imports.

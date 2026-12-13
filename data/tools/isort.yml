@@ -1,0 +1,15 @@
+name: isort
+categories:
+  - formatter
+tags:
+  - python
+license: MIT License
+types:
+  - cli
+source: https://github.com/PyCQA/isort
+homepage: https://pycqa.github.io/isort/
+description: Sorts and groups Python imports and checks import order without rewriting files.
+stack:
+  status: not-recommended
+  roles: [import-sorting]
+  note: Prefer Ruff’s import sorting for new projects. Keep isort where you rely on settings or sorting behavior Ruff doesn’t match.

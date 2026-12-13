@@ -18,3 +18,7 @@ demos:
   - https://black.vercel.app/
 reviews:
   - https://luminousmen.com/post/my-unpopular-opinion-about-black-code-formatter
+stack:
+  status: not-recommended
+  roles: [format]
+  note: Use Ruff’s formatter for new projects. Existing Black projects may choose to avoid formatting churn.

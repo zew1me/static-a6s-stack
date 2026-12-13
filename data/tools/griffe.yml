@@ -12,3 +12,7 @@ description: >-
   Signatures for entire Python programs.
   Extract the structure, the frame, the skeleton of your project,
   to generate API documentation or find breaking changes in your API.
+stack:
+  status: evaluate
+  roles: [api-compatibility]
+  note: Evaluate if you publish a Python library and want to catch breaking changes to its public API.

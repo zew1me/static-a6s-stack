@@ -1,9 +1,10 @@
 use anyhow::{Context, Result};
+use askama::Template;
 use github_repo::{GithubRepo, ToolSource};
 use serde_json::json;
 use std::collections::{BTreeMap, BTreeSet};
 
-use render::types::{ApiEntry, Catalog, Entry, ParsedEntry, Tag, ToolType, Type};
+use render::types::{ApiEntry, Catalog, Entry, ParsedEntry, Stack, Tag, ToolType, Type};
 use render::{create_api, create_catalog, format_stats, stats};
 
 fn tag(value: &str, kind: Type) -> Tag {
@@ -371,6 +372,87 @@ fn api_slug_collisions_keep_the_last_entry_and_missing_fields_stay_null() -> Res
 }
 
 #[test]
+fn stack_yaml_renders_curation_and_roles_without_changing_the_catalog_or_api() -> Result<()> {
+    let languages = [tag("python", Type::Language)];
+    let tools = [
+        ("Unmarked", None, "", false),
+        ("Preferred tool", Some("recommended"), "lint, format", false),
+        ("Preferred checker", Some("recommended"), "typecheck", false),
+        (
+            "Established but skipped",
+            Some("not-recommended"),
+            "lint",
+            false,
+        ),
+        ("Try this one", Some("evaluate"), "security", false),
+        ("Retired pick", Some("recommended"), "lint", true),
+    ]
+    .into_iter()
+    .map(|(name, status, roles, deprecated)| {
+        let mut yaml = format!(
+            "name: {name}\ncategories: [linter]\ntags: [python]\nlicense: MIT\n\
+             types: [cli]\nhomepage: https://example.com\ndescription: Example tool\n\
+             deprecated: {deprecated}\n"
+        );
+        if let Some(status) = status {
+            use std::fmt::Write as _;
+            write!(
+                yaml,
+                "stack:\n  status: {status}\n  roles: [{roles}]\n  note: Stack note\n"
+            )?;
+        }
+        Entry::from_parsed(serde_saphyr::from_str(&yaml)?, &languages)
+    })
+    .collect::<Result<Vec<_>>>()?;
+
+    let catalog = create_catalog(&tools, &languages, &[], vec![]);
+    assert_eq!(catalog.stack.recommended, tools[1..2]);
+    assert_eq!(catalog.stack.type_checkers, tools[2..3]);
+    assert_eq!(catalog.stack.not_recommended, tools[3..4]);
+    assert_eq!(catalog.stack.evaluate, tools[4..5]);
+    assert_eq!(catalog.linters[&languages[0]], tools);
+    let markdown = catalog.render()?;
+    let (lead, full) = markdown
+        .split_once("## Full catalog")
+        .context("Missing full catalog")?;
+    assert!(lead.contains("## Preferred stack"));
+    for (name, roles) in [
+        ("Preferred tool", "`lint` `format`"),
+        ("Preferred checker", "`typecheck`"),
+        ("Established but skipped", "`lint`"),
+        ("Try this one", "`security`"),
+    ] {
+        assert!(lead.contains(&format!(
+            "[{name}](https://example.com) {roles} — Stack note"
+        )));
+        assert!(full.contains(name));
+    }
+    for name in ["Unmarked", "Retired pick"] {
+        assert!(!lead.contains(name));
+        assert!(full.contains(name));
+    }
+    let without_stack = tools
+        .iter()
+        .cloned()
+        .map(|mut tool| {
+            tool.stack = None;
+            tool
+        })
+        .collect::<Vec<_>>();
+    let plain = create_catalog(&without_stack, &languages, &[], vec![]).render()?;
+    assert!(!plain.contains("## Preferred stack"));
+    assert_eq!(
+        plain.split_once("## Full catalog").map(|(_, body)| body),
+        Some(full)
+    );
+    assert_eq!(
+        serde_json::to_value(create_api(tools, &languages, &[]))?,
+        serde_json::to_value(create_api(without_stack, &languages, &[]))?,
+    );
+    Ok(())
+}
+
+#[test]
 fn catalog_preserves_input_order_and_omits_empty_sections() -> Result<()> {
     let rust = tag("rust", Type::Language);
     let python = tag("python", Type::Language);
@@ -432,6 +514,7 @@ fn catalog_rows_keep_column_major_layout_for_partial_rows() {
             .map(|i| (tag(&i.to_string(), Type::Language), vec![]))
             .collect();
         let catalog = Catalog {
+            stack: Stack::default(),
             linters: map.clone(),
             others: map,
             multi: vec![],
