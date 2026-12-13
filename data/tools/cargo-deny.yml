@@ -12,3 +12,7 @@ description: >-
   A cargo plugin for linting your dependencies.
   It can be used either as a command line too, a Rust crate, or a Github action for CI.
   It checks for valid license information, duplicate crates, security vulnerabilities, and more.
+stack:
+  status: evaluate
+  roles: [dependency-advisories, dependency-policy]
+  note: Evaluate for Rust workspaces that need license, source, or banned-crate policies alongside RustSec advisories. Avoid duplicate advisory checks unless they add coverage.

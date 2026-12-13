@@ -1,0 +1,16 @@
+name: dependency-cruiser
+categories:
+  - linter
+tags:
+  - javascript
+  - typescript
+license: MIT License
+types:
+  - cli
+source: https://github.com/sverweij/dependency-cruiser
+homepage: https://github.com/sverweij/dependency-cruiser
+description: Validates and visualizes JavaScript and TypeScript module dependencies using configurable rules.
+stack:
+  status: evaluate
+  roles: [architecture]
+  note: Evaluate when a JS or TypeScript project needs explicit import boundaries or circular-dependency checks. It complements Knip rather than replacing it.

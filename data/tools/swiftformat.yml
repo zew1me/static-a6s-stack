@@ -9,3 +9,7 @@ types:
 source: 'https://github.com/nicklockwood/SwiftFormat'
 homepage: 'https://github.com/nicklockwood/SwiftFormat'
 description: A library and command-line formatting tool for reformatting Swift code.
+stack:
+  status: evaluate
+  roles: [format]
+  note: Evaluate for a project that needs its formatting rules or already uses it. Choose one formatter rather than running it alongside swift-format.

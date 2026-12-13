@@ -11,3 +11,7 @@ homepage: 'https://www.shellcheck.net'
 description: >-
   ShellCheck, a static analysis tool that gives warnings and suggestions for
   bash/sh shell scripts.
+stack:
+  status: recommended
+  roles: [lint]
+  note: Run on maintained shell scripts when the repository has them.

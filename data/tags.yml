@@ -269,6 +269,10 @@
 - name: Raku
   value: raku
   type: language
+- name: React
+  value: react
+  type: other
+  include_multi: true
 - name: Rego
   value: rego
   type: language

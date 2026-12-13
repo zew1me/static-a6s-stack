@@ -1,0 +1,18 @@
+name: prek
+categories:
+  - meta
+tags:
+  - git
+license: MIT License
+types:
+  - cli
+source: https://github.com/j178/prek
+homepage: https://prek.j178.dev/
+resources:
+  - title: Installation guide
+    url: https://prek.j178.dev/installation/
+description: A Git hook runner that supports pre-commit configuration files.
+stack:
+  status: recommended
+  roles: [git-hooks]
+  note: Preferred Git hook runner for new setups. Keep CI authoritative for required checks.

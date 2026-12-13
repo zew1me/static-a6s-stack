@@ -23,3 +23,7 @@ description: >-
   agents can query codebase structure before refactoring.
 demos:
   - https://analyze.ast-metrics.dev
+stack:
+  status: evaluate
+  roles: [complexity]
+  note: Try its maintainability reports before considering any CI threshold.

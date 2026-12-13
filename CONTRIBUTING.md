@@ -79,7 +79,7 @@ Use `recommended`, `not-recommended` (not a default for new projects), or
 `evaluate` (a tool to try, not an endorsement). Omit `stack` for uncurated
 tools. Use short role labels such as `lint`, `format`, `typecheck`, `security`,
 `dead-code`, `patterns`, and `api-compatibility`. Recommended `typecheck`
-entries are listed as alternatives; select one per project.
+entries are grouped by language; select one per language in a project.
 
 Curation does not change the full catalog or JSON API. A tool can be actively
 maintained and still be `not-recommended` here. Use `deprecated` only for

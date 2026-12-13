@@ -1,0 +1,15 @@
+name: go-arch-lint
+categories:
+  - linter
+tags:
+  - go
+license: MIT License
+types:
+  - cli
+source: https://github.com/fe3dback/go-arch-lint
+homepage: https://github.com/fe3dback/go-arch-lint
+description: Checks Go package dependencies against declarative architecture rules.
+stack:
+  status: evaluate
+  roles: [architecture]
+  note: Evaluate when a Go codebase needs enforceable import boundaries between packages or layers.

@@ -8,15 +8,25 @@ This is my fork of [Static Analysis Tools](https://github.com/analysis-tools-dev
 
 These are fork-specific picks, not upstream recommendations. All tools also appear in the full catalog below.
 
+### Repository workflow
+
+- **Run project commands with the existing package manager** when it already handles the runtime or scripts (for example, uv, npm, pnpm, or Bun). Use [Mix](https://mix.hexdocs.pm/Mix.html) for Elixir dependencies and project tasks. For shared tasks that don’t fit there, prefer [Task](https://taskfile.dev/) (`Taskfile.yml`) or [Just](https://just.systems/) (`Justfile`). Keep an existing `Makefile` if it works; don’t introduce one for a new setup.
+- **Use deeper source analysis only for a concrete need.** Consider Semgrep or CodeQL when you need source or data-flow checks that your language tools and ast-grep rules don’t cover. Neither is a default check.
+
 {% if !stack.recommended.is_empty() %}### Recommended
 
 {% call stack_list(stack.recommended) %}{% endcall %}
-{% endif %}{% if !stack.type_checkers.is_empty() %}### Type checking: choose one per project
+{% endif %}{% if !stack.type_checkers.is_empty() %}### Type checking: choose one per language
 
 Pick the checker that fits your project’s typing rules, framework support, and editor workflow. You don’t need to run all of them.
 
-{% call stack_list(stack.type_checkers) %}{% endcall %}
-{% endif %}{% if !stack.not_recommended.is_empty() %}### Not recommended for new projects
+{% for (language, checkers) in stack.type_checkers %}#### {{ language }}
+
+{% call stack_list(checkers) %}{% endcall %}
+{% endfor %}
+{% endif %}{% include "framework-library-addons.md" %}
+
+{% if !stack.not_recommended.is_empty() %}### Not recommended for new projects
 
 These aren’t defaults for this stack. They may still be maintained or useful in existing projects.
 

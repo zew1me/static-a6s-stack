@@ -1,0 +1,19 @@
+name: Knip
+categories:
+  - linter
+tags:
+  - javascript
+  - typescript
+license: ISC
+types:
+  - cli
+source: https://github.com/webpro-nl/knip
+homepage: https://knip.dev/
+resources:
+  - title: Getting started
+    url: https://knip.dev/overview/getting-started
+description: Finds unused files, exports, and dependencies in JavaScript and TypeScript projects.
+stack:
+  status: recommended
+  roles: [dead-code, unused-dependencies]
+  note: Check for unused files, exports, and dependencies. Configure framework entry points and review findings before deleting code.

@@ -9,3 +9,7 @@ types:
 source: 'https://github.com/jeremyjh/dialyxir'
 homepage: 'https://github.com/jeremyjh/dialyxir'
 description: 'Mix tasks to simplify use of Dialyzer in Elixir projects.'
+stack:
+  status: evaluate
+  roles: [static-analysis]
+  note: Evaluate Dialyzer in Elixir projects through `mix dialyzer`. It reports definite discrepancies; it is not a conventional static type checker.

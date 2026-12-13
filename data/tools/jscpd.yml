@@ -36,3 +36,7 @@ description: >-
   configurable thresholds and ignore patterns, git blame integration, and
   reporters for console, HTML, JSON, Markdown, SARIF and badges. Runs via CLI,
   in CI pipelines, or as a library; bundled by MegaLinter and Codacy.
+stack:
+  status: recommended
+  roles: [duplication]
+  note: Run as a standing CI check to catch copy-paste duplication. Scan maintained source, exclude generated and vendored files, and set a baseline so existing duplication does not block adoption.

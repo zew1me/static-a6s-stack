@@ -12,3 +12,7 @@ homepage: 'https://github.com/haya14busa/reviewdog'
 description: >-
   A tool for posting review comments from any linter in any code hosting
   service.
+stack:
+  status: evaluate
+  roles: [ci, reporting]
+  note: Consider if CI findings are hard to discover in pull requests.

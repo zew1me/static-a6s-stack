@@ -67,3 +67,7 @@ description: >-
 resources:
   - title: Hands on - Improving code standards with mega linter
     url: https://www.youtube.com/watch?v=3xgTU1GhRvs
+stack:
+  status: evaluate
+  roles: [lint-runner]
+  note: Consider if a polyglot repo needs a bundled runner. Compare it with a smaller explicit set of checks.

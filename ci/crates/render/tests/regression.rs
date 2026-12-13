@@ -407,7 +407,7 @@ fn stack_yaml_renders_curation_and_roles_without_changing_the_catalog_or_api() -
 
     let catalog = create_catalog(&tools, &languages, &[], vec![]);
     assert_eq!(catalog.stack.recommended, tools[1..2]);
-    assert_eq!(catalog.stack.type_checkers, tools[2..3]);
+    assert_eq!(catalog.stack.type_checkers["python"], tools[2..3]);
     assert_eq!(catalog.stack.not_recommended, tools[3..4]);
     assert_eq!(catalog.stack.evaluate, tools[4..5]);
     assert_eq!(catalog.linters[&languages[0]], tools);
@@ -416,6 +416,7 @@ fn stack_yaml_renders_curation_and_roles_without_changing_the_catalog_or_api() -
         .split_once("## Full catalog")
         .context("Missing full catalog")?;
     assert!(lead.contains("## Preferred stack"));
+    assert!(lead.contains("#### python"));
     for (name, roles) in [
         ("Preferred tool", "`lint` `format`"),
         ("Preferred checker", "`typecheck`"),

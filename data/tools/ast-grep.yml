@@ -35,3 +35,7 @@ reviews:
   - https://stackshare.io/ast-grep
 demos:
   - https://ast-grep.github.io/playground.html
+stack:
+  status: recommended
+  roles: [patterns]
+  note: Recommended for custom structural rules and codemods in supported languages, even in single-language repos. Start with a concrete rule your standard linter does not cover.

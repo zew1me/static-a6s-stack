@@ -1,0 +1,18 @@
+name: TypeScript (tsc)
+categories:
+  - linter
+tags:
+  - typescript
+license: Apache-2.0
+types:
+  - cli
+source: https://github.com/microsoft/TypeScript
+homepage: https://www.typescriptlang.org/
+resources:
+  - title: Installation guide
+    url: https://www.typescriptlang.org/download/
+description: The official TypeScript compiler can check a project's types without emitting JavaScript.
+stack:
+  status: recommended
+  roles: [typecheck]
+  note: Use `tsc --noEmit` for project type checking alongside Biome. Keep Jest or Vitest if the project already uses it; run type checking separately from tests.

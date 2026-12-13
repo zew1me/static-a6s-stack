@@ -1,0 +1,16 @@
+name: Packwerk
+categories:
+  - linter
+tags:
+  - rails
+  - ruby
+license: MIT License
+types:
+  - cli
+source: https://github.com/Shopify/packwerk
+homepage: https://github.com/Shopify/packwerk#installation
+description: A Ruby gem for modularizing Rails applications and checking dependencies across package boundaries.
+stack:
+  status: recommended
+  roles: [architecture]
+  note: Use to enforce package dependency boundaries in Rails apps. Verify that alternatives report equivalent findings on your project before replacing it.

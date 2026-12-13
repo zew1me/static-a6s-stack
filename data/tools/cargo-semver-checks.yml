@@ -14,3 +14,7 @@ description: >-
   or via release managers like `release-plz`.
   It found semver violations in 
   [more than 1 in 6 of the top 1000 most-downloaded crates](https://predr.ag/blog/semver-violations-are-common-better-tooling-is-the-answer/) on crates.io.
+stack:
+  status: recommended
+  roles: [api-compatibility]
+  note: Run before releasing a public crate to catch breaking API changes against the previous release.

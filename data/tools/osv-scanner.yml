@@ -15,3 +15,7 @@ description: >-
   package managers for known vulnerabilities. Supports container scanning,
   license scanning, and guided remediation. Works with lockfiles, SBOMs,
   and container images to identify security issues.
+stack:
+  status: recommended
+  roles: [dependency-advisories]
+  note: Default for known dependency advisories across supported ecosystems. Keep ecosystem-specific checks where they add reachability analysis or other coverage.

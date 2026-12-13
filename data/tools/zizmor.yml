@@ -11,3 +11,7 @@ types:
 source: 'https://github.com/zizmorcore/zizmor'
 homepage: 'https://zizmor.sh'
 description: 'Static analysis for GitHub Actions workflows, detecting insecure CI/CD patterns such as excessive token permissions, template injection risks, credential persistence, and unsafe workflow references.'
+stack:
+  status: recommended
+  roles: [ci, security]
+  note: Run on GitHub Actions workflows for security checks that complement actionlint’s correctness checks.

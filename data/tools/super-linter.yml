@@ -25,3 +25,7 @@ resources:
   - title: "The Easiest Way to Lint Your Code: GitHub Super Linter Deep Dive"
     url: https://www.youtube.com/watch?v=BCrtoZ04L1Y
 description: Combination of multiple linters to install as a GitHub Action.
+stack:
+  status: evaluate
+  roles: [lint-runner]
+  note: Consider if a GitHub Actions repo needs a bundled runner rather than maintaining separate lint steps.

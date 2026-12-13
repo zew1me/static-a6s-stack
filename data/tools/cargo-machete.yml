@@ -1,0 +1,18 @@
+name: cargo-machete
+categories:
+  - linter
+tags:
+  - rust
+license: MIT License
+types:
+  - cli
+source: https://github.com/bnjbvr/cargo-machete
+homepage: https://github.com/bnjbvr/cargo-machete
+resources:
+  - title: Installation guide
+    url: https://github.com/bnjbvr/cargo-machete#installation
+description: A Cargo subcommand that finds potentially unused dependencies in Rust projects and workspaces.
+stack:
+  status: recommended
+  roles: [unused-dependencies]
+  note: Check workspaces for unused dependencies. Review findings before removing dependencies, especially when code generation or conditional builds are involved.

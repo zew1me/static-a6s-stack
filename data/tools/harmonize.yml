@@ -1,0 +1,15 @@
+name: Harmonize
+categories:
+  - linter
+tags:
+  - ai-generated-code
+  - swift
+license: Apache-2.0
+types: []
+source: https://github.com/perrystreetsoftware/Harmonize
+homepage: https://github.com/perrystreetsoftware/Harmonize#installation
+description: A Swift library for enforcing code structure and architecture by expressing lint rules as unit tests.
+stack:
+  status: recommended
+  roles: [architecture]
+  note: Add architecture rules to a Swift test target to enforce project-specific boundaries and structural conventions.

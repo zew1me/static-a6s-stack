@@ -70,7 +70,26 @@ pub fn create_catalog(
             StackStatus::NotRecommended => &mut stack.not_recommended,
             _ if entry.is_deprecated() => continue,
             StackStatus::Recommended if pick.roles.iter().any(|role| role == "typecheck") => {
-                &mut stack.type_checkers
+                let mut languages = entry
+                    .tags
+                    .iter()
+                    .filter(|tag| tag.kind == Type::Language)
+                    .peekable();
+                if languages.peek().is_none() {
+                    stack
+                        .type_checkers
+                        .entry("Other".into())
+                        .or_default()
+                        .push(entry.clone());
+                }
+                for language in languages {
+                    stack
+                        .type_checkers
+                        .entry(language.name.clone())
+                        .or_default()
+                        .push(entry.clone());
+                }
+                continue;
             }
             StackStatus::Recommended => &mut stack.recommended,
             StackStatus::Evaluate => &mut stack.evaluate,

@@ -1,0 +1,15 @@
+name: Sheriff
+categories:
+  - linter
+tags:
+  - typescript
+license: MIT License
+types:
+  - cli
+source: https://github.com/sheriff-arch/sheriff
+homepage: https://sheriff-arch.github.io/sheriff/
+description: Enforces TypeScript module boundaries and dependency rules using module tags, with a CLI and an ESLint integration.
+stack:
+  status: evaluate
+  roles: [architecture]
+  note: Try on a TypeScript project that needs tag-based module boundaries. Compare with dependency-cruiser and avoid enforcing the same import rules twice.

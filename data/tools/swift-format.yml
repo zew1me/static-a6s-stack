@@ -1,0 +1,15 @@
+name: swift-format
+categories:
+  - formatter
+tags:
+  - swift
+license: Apache-2.0
+types:
+  - cli
+source: https://github.com/swiftlang/swift-format
+homepage: https://github.com/swiftlang/swift-format#installation
+description: The Swift project's formatter and formatting linter for Swift source code.
+stack:
+  status: evaluate
+  roles: [format]
+  note: Evaluate for standard Swift formatting. It is a different tool from SwiftFormat; choose one, not both.

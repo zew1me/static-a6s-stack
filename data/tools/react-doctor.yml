@@ -1,0 +1,25 @@
+name: React Doctor
+categories:
+  - linter
+tags:
+  - ai-generated-code
+  - javascript
+  - react
+  - typescript
+license: proprietary
+types:
+  - cli
+source: https://github.com/millionco/react-doctor
+homepage: https://react.doctor/docs
+description: Scans React projects for issues in areas such as effects, component structure, accessibility, and performance. The source is available under a modified MIT license with use restrictions.
+resources:
+  - title: License terms for the CLI
+    url: https://github.com/millionco/react-doctor/blob/main/packages/react-doctor/LICENSE
+  - title: Metabase audit with findings and corresponding code changes
+    url: https://github.com/metabase/metabase/pull/88931
+  - title: Scaffold UI before-and-after analysis with code changes
+    url: https://github.com/scaffold-eth/scaffold-ui/pull/120
+stack:
+  status: recommended
+  roles: [framework, lint]
+  note: Use on React projects alongside tsc and Biome. Review individual findings before applying fixes rather than chasing the aggregate score.

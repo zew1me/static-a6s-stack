@@ -9,3 +9,7 @@ types:
 source: 'https://github.com/codespell-project/codespell'
 homepage: 'https://github.com/codespell-project/codespell'
 description: Check code for common misspellings.
+stack:
+  status: evaluate
+  roles: [spelling]
+  note: Try on source comments and documentation to see whether the findings are useful.

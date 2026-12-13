@@ -241,14 +241,14 @@ pub struct Catalog {
 #[derive(Debug, Default, Serialize, Deserialize)]
 pub struct Stack {
     pub recommended: Vec<Entry>,
-    pub type_checkers: Vec<Entry>,
+    pub type_checkers: BTreeMap<String, Vec<Entry>>,
     pub not_recommended: Vec<Entry>,
     pub evaluate: Vec<Entry>,
 }
 
 impl Stack {
     #[must_use]
-    pub const fn is_empty(&self) -> bool {
+    pub fn is_empty(&self) -> bool {
         self.recommended.is_empty()
             && self.type_checkers.is_empty()
             && self.not_recommended.is_empty()

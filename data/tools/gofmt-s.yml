@@ -10,3 +10,7 @@ types:
 source: 'https://github.com/golang/go/tree/master/src/cmd/gofmt'
 homepage: 'https://golang.org/cmd/gofmt'
 description: Checks if the code is properly formatted and could not be further simplified.
+stack:
+  status: recommended
+  roles: [format]
+  note: The built-in gofmt formatter is an accepted alternative to gofumpt. The -s flag also applies simplifications. Pick one formatter as the final authority.

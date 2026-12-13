@@ -18,3 +18,7 @@ description: >-
   after gofumpt should produce no changes.
   
   `gofumpt` will never add rules which disagree with `gofmt` formatting. So we extend `gofmt` rather than compete with it.
+stack:
+  status: recommended
+  roles: [format]
+  note: Preferred Go formatter. Pin the version when enforcing its stricter style in CI; skip a separate gofmt pass. If needed, organize imports separately with your editor’s gopls action.

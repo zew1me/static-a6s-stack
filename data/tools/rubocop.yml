@@ -14,3 +14,7 @@ resources:
 description: 'A Ruby static code analyzer, based on the community Ruby style guide.'
 reviews:
   - https://stackshare.io/rubocop
+stack:
+  status: recommended
+  roles: [lint]
+  note: Default Ruby linter for style and correctness. Add project-specific extensions only where needed.

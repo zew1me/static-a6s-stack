@@ -17,3 +17,7 @@ resources:
     url: https://academy.realm.io/posts/slug-jp-simard-swiftlint/
 reviews:
   - https://plugins.jetbrains.com/plugin/9175-swiftlint
+stack:
+  status: evaluate
+  roles: [lint]
+  note: Evaluate for Swift correctness and conventions. Disable rules that conflict with the formatter; keep project-specific architecture rules in Harmonize.

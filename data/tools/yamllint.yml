@@ -12,3 +12,7 @@ homepage: 'https://yamllint.readthedocs.io'
 description: >-
   Checks YAML files for syntax validity, key repetition and cosmetic problems
   such as lines length, trailing spaces, and indentation.
+stack:
+  status: recommended
+  roles: [lint]
+  note: Use for YAML style and syntax where the repo has maintained YAML that is not already covered. Keep file-specific validators for schema and semantics.

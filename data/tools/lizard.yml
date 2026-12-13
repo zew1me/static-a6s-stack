@@ -28,3 +28,7 @@ description: >-
   It also does copy-paste detection (code clone detection/code duplicate detection)
   and many other forms of static code analysis.
   Counts lines of code without comments, CCN (cyclomatic complexity number), token count of functions, parameter count of functions.
+stack:
+  status: evaluate
+  roles: [complexity]
+  note: Start with report-only complexity metrics. Add limits only if the results help reviewers.

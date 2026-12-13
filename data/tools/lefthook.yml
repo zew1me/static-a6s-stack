@@ -1,0 +1,18 @@
+name: Lefthook
+categories:
+  - meta
+tags:
+  - git
+license: MIT License
+types:
+  - cli
+source: https://github.com/evilmartians/lefthook
+homepage: https://lefthook.dev/
+resources:
+  - title: Installation guide
+    url: https://lefthook.dev/install/
+description: A Git hook manager that runs configured commands on developer workflows.
+stack:
+  status: recommended
+  roles: [git-hooks]
+  note: Accepted alternative to prek, especially when the repository already uses it. Use one hook manager.

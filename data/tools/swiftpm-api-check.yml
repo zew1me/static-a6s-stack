@@ -1,0 +1,15 @@
+name: SwiftPM API compatibility check
+categories:
+  - linter
+tags:
+  - swift
+license: Apache-2.0
+types:
+  - cli
+source: https://github.com/swiftlang/swift-package-manager
+homepage: https://github.com/swiftlang/swift-package-manager/blob/main/Sources/PackageManagerDocs/Documentation.docc/Package/PackageDiagnoseAPIBreakingChange.md
+description: The Swift Package Manager command for diagnosing breaking changes to a package's Swift module APIs against a baseline revision.
+stack:
+  status: evaluate
+  roles: [api-compatibility]
+  note: Try `swift package diagnose-api-breaking-changes` against the previous release of a published Swift library. Skip for apps with no public Swift API to protect.

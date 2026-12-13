@@ -9,3 +9,7 @@ types:
 source: 'https://github.com/sorbet/sorbet'
 homepage: 'https://sorbet.org'
 description: 'A fast, powerful type checker designed for Ruby.'
+stack:
+  status: recommended
+  roles: [typecheck]
+  note: Recommended Ruby type checker. Adopt incrementally in existing projects.

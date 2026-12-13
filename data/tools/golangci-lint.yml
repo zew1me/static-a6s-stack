@@ -14,3 +14,7 @@ reviews:
 resources:
   - title: "GopherCon 2019: Denis Isaev (author of golangci-lint) - Go Linters: Myths and Best Practices"
     url: https://www.youtube.com/watch?v=1U-Gzz4TYP0
+stack:
+  status: recommended
+  roles: [lint, lint-runner]
+  note: Preferred when enforcing multiple Go linters. Pin the version and choose checks deliberately. If govet and staticcheck are enabled and cover the same packages, skip standalone runs; for a lean setup, go vet and optional standalone Staticcheck are enough.

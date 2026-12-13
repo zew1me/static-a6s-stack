@@ -9,3 +9,7 @@ types:
 source: 'https://github.com/rhysd/actionlint'
 homepage: 'https://rhysd.github.io/actionlint'
 description: 'Static checker for GitHub Actions workflow files. Provides an online version.'
+stack:
+  status: recommended
+  roles: [ci, lint]
+  note: Run when the repository uses GitHub Actions to check workflow syntax and configuration.

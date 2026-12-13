@@ -11,3 +11,7 @@ homepage: 'https://github.com/zricethezav/gitleaks'
 description: >-
   A SAST tool for detecting hardcoded secrets like passwords, api keys, and
   tokens in git repos.
+stack:
+  status: recommended
+  roles: [secret-scanning]
+  note: Default scanner for accidentally committed credentials. Avoid running another secret scanner without a coverage gap to address.
