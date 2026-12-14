@@ -10,7 +10,7 @@ This fork leads with the maintainer’s preferred static analysis tools for the 
 - Label the role explicitly (`lint`, `format`, `typecheck`, `dead-code`, `security`, `patterns`, etc.) and add a short reason. Recommended `typecheck` tools are alternatives; a project should pick one per language.
 - Do not set `deprecated: true` just because this fork prefers an alternative. Stack metadata only affects the preferred-stack section and stays out of the JSON API and upstream tool submissions.
 - Keep jscpd as a standing duplication check; exclude generated and vendored files. Use deeper source analysis only for a specific coverage gap.
-- Prefer prek for new Git hook setups; Lefthook is an accepted alternative. Use the existing package manager for runtime and project scripts where it fits, or prefer Task (`Taskfile.yml`) or Just (`Justfile`) for shared tasks. Keep existing Makefiles, but don’t add one to new setups.
+- Prefer prek or Lefthook for new Git hook setups (pick one per repository). Use the existing package manager for runtime and project scripts where it fits, or prefer Task (`Taskfile.yml`) or Just (`Justfile`) for shared tasks. Keep existing Makefiles, but don’t add one to new setups.
 - Update the source YAML and README template, not generated files.
 
 ## New catalog entries

@@ -15,4 +15,4 @@ description: A Git hook manager that runs configured commands on developer workf
 stack:
   status: recommended
   roles: [git-hooks]
-  note: Accepted alternative to prek, especially when the repository already uses it. Use one hook manager.
+  note: Recommended Git hook manager for native YAML and parallel command workflows. Pick one hook manager (prek or Lefthook) and keep CI authoritative for required checks.

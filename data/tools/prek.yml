@@ -15,4 +15,4 @@ description: A Git hook runner that supports pre-commit configuration files.
 stack:
   status: recommended
   roles: [git-hooks]
-  note: Preferred Git hook runner for new setups. Keep CI authoritative for required checks.
+  note: Recommended Git hook runner for pre-commit-compatible configurations. Pick one hook manager (prek or Lefthook) and keep CI authoritative for required checks.

@@ -15,4 +15,4 @@ description: A framework for managing and maintaining multi-language pre-commit 
 stack:
   status: not-recommended
   roles: [git-hooks]
-  note: Keep it where already configured if migration is not worth it. Prefer prek for a new hook setup.
+  note: Keep it where already configured if migration is not worth it. Prefer prek or Lefthook for a new hook setup.
